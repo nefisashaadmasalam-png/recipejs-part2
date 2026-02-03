@@ -1,16 +1,44 @@
 // ---------------- Recipe Data ----------------
 // Original data NEVER changes
+console.log("APP.JS LOADED");
 const recipes = [
-  { id: 1, title: "Classic Spaghetti Carbonara", time: 25, difficulty: "easy", description: "A creamy Italian pasta dish." },
-  { id: 2, title: "Chicken Tikka Masala", time: 45, difficulty: "medium", description: "Tender chicken in spiced sauce." },
-  { id: 3, title: "Homemade Croissants", time: 180, difficulty: "hard", description: "Buttery French pastries." },
-  { id: 4, title: "Greek Salad", time: 15, difficulty: "easy", description: "Fresh vegetables and feta." },
-  { id: 5, title: "Beef Wellington", time: 120, difficulty: "hard", description: "Beef wrapped in pastry." },
-  { id: 6, title: "Vegetable Stir Fry", time: 20, difficulty: "easy", description: "Quick mixed vegetables." },
-  { id: 7, title: "Pad Thai", time: 30, difficulty: "medium", description: "Thai noodles with sauce." },
-  { id: 8, title: "Margherita Pizza", time: 60, difficulty: "medium", description: "Classic pizza." }
+  {
+    id: 1,
+    title: "Classic Spaghetti Carbonara",
+    time: 25,
+    difficulty: "easy",
+    description: "A creamy Italian pasta dish.",
+    ingredients: ["Spaghetti", "Eggs", "Parmesan", "Pancetta", "Black pepper"],
+    steps: [
+      "Boil pasta",
+      "Cook pancetta",
+      {
+        text: "Prepare sauce",
+        substeps: ["Beat eggs with parmesan", "Mix with pancetta"]
+      },
+      "Combine pasta with sauce",
+      "Serve hot"
+    ]
+  },
+  {
+    id: 2,
+    title: "Chicken Tikka Masala",
+    time: 45,
+    difficulty: "medium",
+    description: "Tender chicken in spiced sauce.",
+    ingredients: ["Chicken", "Yogurt", "Garam masala", "Tomato puree", "Cream"],
+    steps: [
+      "Marinate chicken",
+      "Cook chicken",
+      {
+        text: "Prepare sauce",
+        substeps: ["Saute onions", "Add tomato puree", "Add cream and spices"]
+      },
+      "Combine chicken with sauce",
+      "Garnish and serve"
+    ]
+  }
 ];
-
 // ---------------- DOM Elements ----------------
 const recipeContainer = document.querySelector("#recipe-container");
 const filterButtons = document.querySelectorAll(".filters button");
@@ -52,10 +80,38 @@ const sortRecipes = (recipes, sortType) => {
 // ---------------- Render ----------------
 const renderRecipes = (recipesToRender) => {
   recipeContainer.innerHTML = recipesToRender
-    .map(createRecipeCard)
+    .map(recipe => `
+      <div class="recipe-card">
+        <h3>${recipe.title}</h3>
+        <p>${recipe.time} min | ${recipe.difficulty}</p>
+        <p>${recipe.description}</p>
+
+        <button class="toggle-btn" data-type="steps">Show Steps</button>
+        <button class="toggle-btn" data-type="ingredients">Show Ingredients</button>
+
+        <div class="steps-container" style="display:none;">
+          <ul>
+            ${recipe.steps.map(step =>
+              typeof step === "string"
+                ? `<li>${step}</li>`
+                : `<li>${step.text}
+                    <ul>
+                      ${step.substeps.map(s => `<li>${s}</li>`).join("")}
+                    </ul>
+                  </li>`
+            ).join("")}
+          </ul>
+        </div>
+
+        <div class="ingredients-container" style="display:none;">
+          <ul>
+            ${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `)
     .join("");
 };
-
 // ---------------- Update Display (MAIN FUNCTION) ----------------
 const updateDisplay = () => {
   const filtered = filterRecipes(recipes, currentFilter);
@@ -84,3 +140,16 @@ sortButtons.forEach(button => {
 
 // ---------------- Initial Load ----------------
 updateDisplay();
+recipeContainer.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("toggle-btn")) return;
+
+  const type = e.target.dataset.type;
+  const card = e.target.closest(".recipe-card");
+  const container = card.querySelector(`.${type}-container`);
+
+  const isOpen = container.style.display === "block";
+  container.style.display = isOpen ? "none" : "block";
+  e.target.textContent = isOpen
+    ? `Show ${type}`
+    : `Hide ${type}`;
+});
