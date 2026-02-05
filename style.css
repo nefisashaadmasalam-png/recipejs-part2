@@ -1,33 +1,57 @@
-/* RecipeJS Part 2 – Final Submission */
-body {
-  font-family: Arial, sans-serif;
-  padding: 20px;
+/* ========== Global ========== */
+* {
+  box-sizing: border-box;
 }
 
-.controls button {
-  margin: 4px;
-  padding: 6px 10px;
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 1rem;
+}
+
+/* ========== Header ========== */
+header {
+  text-align: center;
+}
+
+/* ========== Search ========== */
+.search-container {
+  max-width: 400px;
+  margin: 1rem auto;
+  position: relative;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.7rem 2.5rem 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+#search-input:focus {
+  outline: none;
+  box-shadow: 0 0 2px rgba(102, 126, 234, 0.3);
+}
+
+#clear-search {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
-button.active {
-  background-color: #333;
-  color: white;
-}
-
-.recipe-card {
-  border: 1px solid #ddd;
-  padding: 10px;
-  margin: 10px 0;
-  border-radius: 6px;
-}
-/* ===== Controls Layout ===== */
+/* ========== Controls ========== */
 .controls {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
 .controls .filters,
@@ -37,7 +61,6 @@ button.active {
   flex-wrap: wrap;
 }
 
-/* ===== Control Buttons ===== */
 .controls button {
   padding: 0.5rem 1rem;
   border: none;
@@ -45,29 +68,50 @@ button.active {
   background-color: #667eea;
   color: white;
   cursor: pointer;
-  font-size: 0.9rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.controls button:hover {
-  background-color: #556cd6;
-  transform: translateY(-2px);
 }
 
 .controls button.active {
   background-color: #764ba2;
 }
 
-/* ===== Recipe Card Styling ===== */
+/* ========== Counter ========== */
+.recipe-info {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ========== Recipe Cards ========== */
+#recipe-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
 .recipe-card {
   background-color: #fff;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   padding: 1rem;
-  margin-bottom: 1rem;
+  position: relative;
 }
 
-/* ===== Toggle Buttons ===== */
+/* ========== Favorite Button ========== */
+.favorite-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+/* ========== Toggle Buttons ========== */
 .toggle-btn {
   margin-top: 0.5rem;
   margin-right: 0.5rem;
@@ -77,44 +121,25 @@ button.active {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 0.85rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.toggle-btn:hover {
-  background-color: #ea580c;
-  transform: translateY(-2px);
-}
-
-/* ===== Expandable Sections ===== */
+/* ========== Expandable Sections ========== */
 .steps-container,
 .ingredients-container {
   display: none;
   margin-top: 0.5rem;
   padding-left: 1rem;
-  background-color: #f9fafb;
-  border-left: 3px solid #e5e7eb;
-}
-.toggle-btn {
-  margin-right: 6px;
-  margin-top: 6px;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 6px;
-  background: #6c63ff;
-  color: white;
-  cursor: pointer;
-  font-size: 0.85rem;
+  background-color: #f9f9f9;
+  border-left: 3px solid #667eea;
 }
 
-.toggle-btn:hover {
-  background: #574bff;
-}
+/* ========== Responsive ========== */
+@media (max-width: 480px) {
+  .controls {
+    flex-direction: column;
+  }
 
-.steps-container,
-.ingredients-container {
-  margin-top: 10px;
-  padding-left: 15px;
-  background: #f9f9f9;
-  border-radius: 6px;
+  .controls button {
+    width: 100%;
+  }
 }
